@@ -28,6 +28,8 @@ public class PlayerCharacterMovement : MonoBehaviour
     private bool _isSprint;
     public bool IsSprint => _isSprint; // Properti untuk mengecek apakah karakter sedang sprint
 
+     public bool Enabled { get; private set; } = true;
+
     public void SetMovementDirection(Vector2 inputDirection){
         __movementDirection = new Vector3(inputDirection.x, 0, inputDirection.y); // Mengubah input 2D menjadi arah 3D
     }
@@ -52,10 +54,13 @@ public class PlayerCharacterMovement : MonoBehaviour
     }
 
     public void Move(){
-        CalculateVelocityXZ();
-        CalculateVelocityY();
-        Vector3 velocity = new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z);
-        _characterController.Move(velocity); // Menggerakkan karakter sesuai kecepatan
+        if(Enabled == true)
+        {
+            CalculateVelocityXZ();
+            CalculateVelocityY();
+            Vector3 velocity = new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z);
+            _characterController.Move(velocity); // Menggerakkan karakter sesuai kecepatan
+        }
     }
 
     private void CheckIsGrounded(){
@@ -101,5 +106,10 @@ public class PlayerCharacterMovement : MonoBehaviour
         CalculateAcceleration();
         ResetVelocityY();
         Move();
+    }
+
+    public void SetEnabled(bool isEnabled)
+    {
+        Enabled = isEnabled;
     }
 }

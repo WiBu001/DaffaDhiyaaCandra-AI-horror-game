@@ -9,13 +9,15 @@ public class InputManager : MonoBehaviour, IPlayerActions{
 
     public UnityEvent<bool> OnSprintInput; // Event untuk meneruskan input sprint
 
+    public UnityEvent OnInteractInput;
+
+    public UnityEvent OnFlashlightInput;
+
     private void Awake(){
         _inputAction = new GameInputAction(); // Membuat object GameInputAction
         _inputAction.Enable(); // Mengaktifkan input action
         _inputAction.Player.Enable(); // Mengaktifkan action map player
         _inputAction.Player.SetCallbacks(this); // Memberi tahu class ini mendapat input dari action map player
-        Cursor.lockState = CursorLockMode.Locked; // Mengunci kursor ke tengah layar
-        Cursor.visible = false; // Menyembunyikan kursor
     }
 
     public void OnMove(InputAction.CallbackContext context){
@@ -26,6 +28,7 @@ public class InputManager : MonoBehaviour, IPlayerActions{
     public void OnInteract(InputAction.CallbackContext context){
         if(context.performed){ // Cek apakah tombol interaksi ditekan
             Debug.Log("Interact");
+            OnInteractInput?.Invoke();
         }
     }
 
@@ -38,6 +41,14 @@ public class InputManager : MonoBehaviour, IPlayerActions{
         if (context.canceled) // Cek apakah tombol sprint dilepas
         {
             OnSprintInput?.Invoke(false);
+        }
+    }
+
+    public void OnFlashlight(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            OnFlashlightInput?.Invoke();
         }
     }
 }
