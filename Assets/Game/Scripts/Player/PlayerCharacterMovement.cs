@@ -28,7 +28,7 @@ public class PlayerCharacterMovement : MonoBehaviour
     private bool _isSprint;
     public bool IsSprint => _isSprint; // Properti untuk mengecek apakah karakter sedang sprint
 
-     public bool Enabled { get; private set; } = true;
+     public bool Enabled { get; private set; } = true; // Status apakah pergerakan karakter aktif
 
     public void SetMovementDirection(Vector2 inputDirection){
         __movementDirection = new Vector3(inputDirection.x, 0, inputDirection.y); // Mengubah input 2D menjadi arah 3D
@@ -54,7 +54,7 @@ public class PlayerCharacterMovement : MonoBehaviour
     }
 
     public void Move(){
-        if(Enabled == true)
+        if(Enabled == true) // Cek apakah pergerakan karakter aktif
         {
             CalculateVelocityXZ();
             CalculateVelocityY();
@@ -110,6 +110,6 @@ public class PlayerCharacterMovement : MonoBehaviour
 
     public void SetEnabled(bool isEnabled)
     {
-        Enabled = isEnabled;
+        Enabled = isEnabled; // Mengaktifkan atau menonaktifkan pergerakan karakter
     }
 }

@@ -9,9 +9,9 @@ public class InputManager : MonoBehaviour, IPlayerActions{
 
     public UnityEvent<bool> OnSprintInput; // Event untuk meneruskan input sprint
 
-    public UnityEvent OnInteractInput;
+    public UnityEvent OnInteractInput; // Event untuk meneruskan input interaksi
 
-    public UnityEvent OnFlashlightInput;
+    public UnityEvent OnFlashlightInput; // Event untuk meneruskan input senter
 
     private void Awake(){
         _inputAction = new GameInputAction(); // Membuat object GameInputAction
@@ -22,13 +22,11 @@ public class InputManager : MonoBehaviour, IPlayerActions{
 
     public void OnMove(InputAction.CallbackContext context){
         OnMoveInput?.Invoke(context.ReadValue<Vector2>()); // Memanggil OnMoveInput ke arah inputan
-        Debug.Log(context.ReadValue<Vector2>());
     }
 
     public void OnInteract(InputAction.CallbackContext context){
         if(context.performed){ // Cek apakah tombol interaksi ditekan
-            Debug.Log("Interact");
-            OnInteractInput?.Invoke();
+            OnInteractInput?.Invoke(); // Memanggil event interaksi
         }
     }
 
@@ -46,9 +44,9 @@ public class InputManager : MonoBehaviour, IPlayerActions{
 
     public void OnFlashlight(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.performed) // Cek apakah tombol senter ditekan
         {
-            OnFlashlightInput?.Invoke();
+            OnFlashlightInput?.Invoke(); // Memanggil event senter
         }
     }
 }
