@@ -10,6 +10,7 @@ public partial class MoveToNextPatrolPointAction : Action
 {
     [SerializeReference] public BlackboardVariable<GhostAIController> AI; // Referensi ke AI hantu pada blackboard
 
+    // Mengatur tujuan NavMesh ke waypoint saat ini dan pindah ke waypoint berikutnya
     protected override Status OnStart()
     {
         if (AI.Value == null) // Cek apakah referensi AI valid

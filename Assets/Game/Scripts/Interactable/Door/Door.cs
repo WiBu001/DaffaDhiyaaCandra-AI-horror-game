@@ -28,6 +28,7 @@ public class Door : MonoBehaviour, IInteractable
 
     public UnityEvent OnDoorOpen; // Event yang dipanggil saat pintu terbuka
     public UnityEvent OnDoorClose; // Event yang dipanggil saat pintu tertutup
+    public UnityEvent OnOpenLockedDoor;
 
     [ContextMenu("Interact Door")]
     public void Interact(PlayerCharacter character)
@@ -38,6 +39,10 @@ public class Door : MonoBehaviour, IInteractable
             if(hasKey == true){
                 _isLocked = false;
                 Open();
+            }
+            else
+            {
+                OnOpenLockedDoor?.Invoke();
             }
         }
         else

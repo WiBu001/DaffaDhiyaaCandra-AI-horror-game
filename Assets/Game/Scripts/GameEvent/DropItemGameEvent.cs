@@ -8,9 +8,9 @@ public class DropItemGameEvent : GameEventBase
     [SerializeField]
     private Transform _dropPosition; // Posisi tempat item dijatuhkan
 
+    // Memindahkan item ke posisi drop dan menampilkannya di scene
     public override void Trigger()
     {
-        Debug.Log($"DropItemGameEvent Trigger called. ItemObject: {_itemObject}, DropPosition: {_dropPosition}");
         if (_itemObject != null && _dropPosition != null)
         {
             _itemObject.transform.position = _dropPosition.position; // Memindahkan item ke posisi drop
@@ -19,6 +19,7 @@ public class DropItemGameEvent : GameEventBase
         base.Trigger();
     }
 
+    // Menyembunyikan item saat event selesai
     public override void Finish()
     {
         if (_itemObject != null)

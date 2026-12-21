@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerCharacterStamina : MonoBehaviour
@@ -14,18 +15,35 @@ public class PlayerCharacterStamina : MonoBehaviour
 
     [SerializeField]
     private float _staminaRegenValue = 20; // Stamina yang ditambah per detik saat tidak sprint
+
+    [SerializeField]
+    private AudioSource _breathingAudio;
+
     private float _currentStamina; // Nilai stamina saat ini
+
+    private Coroutine _stopRegenStaminaCoroutine;
+    private bool _isWaitingRegenStamina;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
         _currentStamina = _maxStamina; // Mengisi stamina penuh saat pertama kali dijalankan
+        HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
     }
 
     public void CalculateStamina()
     {
         if (_characterMovement.IsSprint) // Cek apakah karakter sedang sprint
         {
+
+            if (_stopRegenStaminaCoroutine != null)
+            {
+                StopCoroutine(_stopRegenStaminaCoroutine);
+                _stopRegenStaminaCoroutine = null;
+            }
+
+            _isWaitingRegenStamina = false;
+
             if(_currentStamina > 0) // Cek apakah stamina masih ada
             {
                 _currentStamina = _currentStamina - _sprintStaminaCost * Time.deltaTime; // Mengurangi stamina saat sprint
@@ -37,14 +55,30 @@ public class PlayerCharacterStamina : MonoBehaviour
         }
         else
         {
-            _currentStamina = _currentStamina + _staminaRegenValue * Time.deltaTime; // Mengisi stamina saat tidak sprint
+            if (_currentStamina < _maxStamina)
+            {
+                _currentStamina = _currentStamina + _staminaRegenValue * Time.deltaTime;
+            }
+            else if (_isWaitingRegenStamina == false)
+            {
+                _stopRegenStaminaCoroutine = StartCoroutine(StopRegenStaminaWait());
+                _isWaitingRegenStamina = true;
+            }
         }
         _currentStamina = Mathf.Clamp(_currentStamina, 0, _maxStamina); // Membatasi stamina antara 0 dan maxStamina
+        HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
+        _breathingAudio.volume = 1 - (_currentStamina / _maxStamina);
     }
 
     // Update is called once per frame
     void Update()
     {
         CalculateStamina();
+    }
+
+    private IEnumerator StopRegenStaminaWait()
+    {
+        yield return new WaitForSeconds(1f);
+        HUDManager.Instance.StaminaUI.SetVisible(false);
     }
 }

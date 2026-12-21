@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
  
 public class PlayerCharacter : MonoBehaviour
 {
@@ -31,6 +32,8 @@ public class PlayerCharacter : MonoBehaviour
     public Flashlight Flashlight => _flashlight;
     public bool IsHiding { get; private set; } // Status apakah karakter sedang bersembunyi
 
+    public UnityEvent OnDeath; // Event yang dipanggil saat karakter mati
+
     private void Awake()
     {
         Cursor.lockState = CursorLockMode.Locked; // Mengunci kursor ke tengah layar
@@ -40,5 +43,10 @@ public class PlayerCharacter : MonoBehaviour
     public void SetIsHiding(bool isHiding)
     {
         IsHiding = isHiding; // Mengatur status bersembunyi karakter
+    }
+
+    public void Die()
+    {
+        OnDeath?.Invoke(); // Memanggil event saat karakter mati
     }
 }

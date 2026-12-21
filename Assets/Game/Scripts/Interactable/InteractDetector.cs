@@ -69,7 +69,15 @@ public class InteractDetector : MonoBehaviour
                 if(interactable != null)
                 {
                     _detectedInteractable = interactable; // Menyimpan objek interaktif yang terdeteksi
+                    HUDManager.Instance.InteractionInfoUI.SetNameText(_detectedInteractable.Name);
+                    HUDManager.Instance.InteractionInfoUI.SetVisible(true);
+                    HUDManager.Instance.CrosshairUI.SetHighlight(true);
                 }
+            }
+            else
+            {
+                HUDManager.Instance.InteractionInfoUI.SetVisible(false);
+                HUDManager.Instance.CrosshairUI.SetHighlight(false);
             }
         }
     }
@@ -81,6 +89,8 @@ public class InteractDetector : MonoBehaviour
             _detectedInteractable.Interact(_owner); // Memanggil fungsi interaksi pada objek yang terdeteksi
             _detectedInteractable = null;
             _isInteracting = true;
+            HUDManager.Instance.InteractionInfoUI.SetVisible(false);
+            HUDManager.Instance.CrosshairUI.SetHighlight(false);
         }
     }
 }

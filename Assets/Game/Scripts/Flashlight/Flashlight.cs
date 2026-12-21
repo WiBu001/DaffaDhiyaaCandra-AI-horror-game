@@ -21,6 +21,7 @@ public class Flashlight : MonoBehaviour
     private void Awake()
     {
         _batteryLevel = _initialBatteryLevel; // Mengisi baterai penuh saat pertama kali dijalankan
+            HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
     }
 
     private void Update()
@@ -62,11 +63,13 @@ public class Flashlight : MonoBehaviour
                 _batteryLevel = 0;
                 _light.enabled = false; // Mematikan senter saat baterai habis
             }
+            HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
         }
     }
 
     public void RefillBatteryLevel()
     {
         _batteryLevel = _initialBatteryLevel; // Mengisi ulang baterai ke nilai awal
+        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
     }
 }

@@ -5,6 +5,7 @@ public class GameOverGameEvent : GameEventBase
     [SerializeField]
     private GameObject _gameOverScreen; // Referensi ke UI game over screen
 
+    // Menampilkan UI game over dan menghentikan waktu game
     public override void Trigger()
     {
         if (_gameOverScreen != null)
@@ -18,6 +19,7 @@ public class GameOverGameEvent : GameEventBase
         base.Trigger();
     }
 
+    // Menyembunyikan UI game over dan melanjutkan waktu game
     public override void Finish()
     {
         Time.timeScale = 1; // Melanjutkan waktu game
