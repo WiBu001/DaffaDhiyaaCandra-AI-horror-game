@@ -24,18 +24,23 @@ public class PlayerCharacterStamina : MonoBehaviour
     private Coroutine _stopRegenStaminaCoroutine;
     private bool _isWaitingRegenStamina;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Mengisi stamina penuh saat pertama kali dijalankan
     private void Awake()
     {
         _currentStamina = _maxStamina; // Mengisi stamina penuh saat pertama kali dijalankan
+    }
+
+    // Memperbarui UI stamina setelah semua Awake selesai
+    private void Start()
+    {
         HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
     }
 
+    // Menghitung stamina berdasarkan status sprint karakter
     public void CalculateStamina()
     {
         if (_characterMovement.IsSprint) // Cek apakah karakter sedang sprint
         {
-
             if (_stopRegenStaminaCoroutine != null)
             {
                 StopCoroutine(_stopRegenStaminaCoroutine);
@@ -57,7 +62,7 @@ public class PlayerCharacterStamina : MonoBehaviour
         {
             if (_currentStamina < _maxStamina)
             {
-                _currentStamina = _currentStamina + _staminaRegenValue * Time.deltaTime;
+                _currentStamina = _currentStamina + _staminaRegenValue * Time.deltaTime; // Mengisi stamina saat tidak sprint
             }
             else if (_isWaitingRegenStamina == false)
             {
@@ -76,6 +81,7 @@ public class PlayerCharacterStamina : MonoBehaviour
         CalculateStamina();
     }
 
+    // Menunggu sebelum menyembunyikan UI stamina setelah stamina penuh
     private IEnumerator StopRegenStaminaWait()
     {
         yield return new WaitForSeconds(1f);

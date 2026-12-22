@@ -47,7 +47,7 @@ public class GhostSpawner : MonoBehaviour
     {
         float spawnDistance = Random.Range(_minSpawnDistance, _maxSpawnDistance); // Mengambil jarak spawn secara acak
         Vector3 spawnPos = _aiController.Target.transform.position - _aiController.Target.transform.forward * spawnDistance; // Menghitung posisi spawn di belakang target
-        spawnPos.y = _aiController.transform.position.y; // Menyamakan ketinggian spawn dengan hantu
+        spawnPos.y = _aiController.Target.transform.position.y; // Menyamakan ketinggian spawn dengan posisi target
  
         _aiController.NavMeshAgent.enabled = true; // Mengaktifkan NavMesh hantu
         _aiController.NavMeshAgent.Warp(spawnPos); // Memindahkan hantu ke posisi spawn
